@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SNAP Quant Drill</title>
+    <meta
+      name="description"
+      content="Practise SNAP-pattern quantitative questions. Every question comes with four options and a worked solution, generated in your browser."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f4fd8'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3E%E2%88%91%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>SNAP Quant Drill</h1>
+        <p class="lede">
+          Fresh SNAP-pattern quantitative questions, one at a time. Each one comes with four
+          options and a worked solution. Everything runs in this browser tab.
+        </p>
+      </header>
+
+      <p class="load-error" id="load-error" hidden>
+        The page could not load its scripts. Open it from GitHub Pages, or run a local server in
+        this folder (<code>python3 -m http.server</code>) and open <code>localhost:8000</code>.
+        Browsers block JavaScript modules on <code>file://</code> pages.
+      </p>
+
+      <section class="panel" aria-labelledby="topics-heading">
+        <h2 id="topics-heading">Topics</h2>
+        <div class="chips" id="topic-chips"></div>
+        <p class="hint" id="topic-hint" hidden>Choose at least one topic to keep practising.</p>
+      </section>
+
+      <section class="panel score" aria-label="Session score">
+        <div>
+          <span class="score-value" id="score-attempted">0</span>
+          <span class="score-label">attempted</span>
+        </div>
+        <div>
+          <span class="score-value" id="score-correct">0</span>
+          <span class="score-label">correct</span>
+        </div>
+        <div>
+          <span class="score-value" id="score-accuracy">&ndash;</span>
+          <span class="score-label">accuracy</span>
+        </div>
+        <button type="button" class="link-button" id="reset-score">Reset score</button>
+      </section>
+
+      <section class="panel" id="question-panel">
+        <p class="topic-tag" id="question-topic"></p>
+        <p class="prompt" id="question-prompt"></p>
+        <div class="options" id="options" role="group" aria-label="Answer options"></div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+        <div class="solution" id="solution" hidden>
+          <h3>Worked solution</h3>
+          <ol id="solution-steps"></ol>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="next-button">Next question</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          No accounts, no tracking, no network calls: the question is generated in your browser
+          when you press the button. Keyboard: 1&ndash;4 to answer, Enter for the next question.
+        </p>
+      </footer>
+    </main>
+    <script
+      type="module"
+      src="app.js"
+      onerror="document.getElementById('load-error').hidden = false"
+    ></script>
+    <script>
+      // If the module above never starts (browsers block modules on file:// pages),
+      // say so instead of leaving a blank card.
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (!document.body.dataset.appReady) {
+            document.getElementById('load-error').hidden = false;
+          }
+        }, 800);
+      });
+    </script>
+  </body>
+</html>
